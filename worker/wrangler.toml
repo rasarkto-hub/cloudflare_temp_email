@@ -1,0 +1,36 @@
+name = "cloudflare_temp_email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+
+# Автоматическая очистка старых писем и неактивных ящиков раз в сутки (в полночь)
+[triggers]
+crons = [ "0 0 * * *" ]
+
+[vars]
+DEFAULT_LANG = "ru"
+TITLE = "Jankowalski Temp Mail"
+PREFIX = "tmp"
+
+# Пароль для входа в админ-панель (/admin) — можешь поменять на свой
+ADMIN_PASSWORDS = ["admin12345"]
+
+DEFAULT_DOMAINS = ["jankowalski.nl"]
+DOMAINS = ["jankowalski.nl"]
+
+JWT_SECRET = "jankowalski-super-secret-key-2026-998877"
+BLACK_LIST = ""
+
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+
+# Ссылка на твой будущий сайт
+FRONTEND_URL = "https://jankowalski.nl"
+
+# Подключение к твоей базе данных D1
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-mail-db"
+database_id = "315a62bf-d7dc-4751-8717-0fe4ec6ca3b3"
